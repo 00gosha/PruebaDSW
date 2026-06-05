@@ -8,7 +8,7 @@
     "start": "node server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Benjamin Molina",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

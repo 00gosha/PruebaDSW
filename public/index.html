@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Gastos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Registro de Gastos</h1>
+
+    <!-- Formulario para agregar gasto -->
+    <div class="card">
+      <h2>Agregar Gasto</h2>
+      <div class="form-group">
+        <input type="text" id="inputDescripcion" placeholder="Descripción">
+        <input type="number" id="inputMonto" placeholder="Monto">
+
+        <select id="inputCategoria">
+          <option value="">-- Categoría --</option>
+          <option value="Alimentación">Alimentación</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Entretenimiento">Entretenimiento</option>
+          <option value="Salud">Salud</option>
+          <option value="Otro">Otro</option>
+        </select>
+
+        <button onclick="crearGasto()">Agregar</button>
+      </div>
+    </div>
+
+    <!-- Buscar gasto por ID -->
+    <div class="card">
+      <h2>Buscar por ID</h2>
+      <div class="form-group">
+        <input type="number" id="inputId" placeholder="ID del gasto">
+        <button onclick="buscarGasto()">Buscar</button>
+      </div>
+
+      <div id="resultadoBusqueda"></div>
+    </div>
+
+    <!-- Actualizar gasto -->
+    <div class="card">
+      <h2>Actualizar Gasto</h2>
+
+      <div class="form-group">
+        <input
+          type="number"
+          id="inputActualizarId"
+          placeholder="ID del gasto"
+        >
+
+        <input
+          type="text"
+          id="inputActualizarDescripcion"
+          placeholder="Nueva descripción"
+        >
+
+        <input
+          type="number"
+          id="inputActualizarMonto"
+          placeholder="Nuevo monto"
+        >
+
+        <select id="inputActualizarCategoria">
+          <option value="">-- Categoría --</option>
+          <option value="Alimentación">Alimentación</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Entretenimiento">Entretenimiento</option>
+          <option value="Salud">Salud</option>
+          <option value="Otro">Otro</option>
+        </select>
+
+        <button class="btn-actualizar" onclick="actualizarGasto()">
+          Actualizar
+        </button>
+      </div>
+    </div>
+
+    <!-- Total de gastos -->
+    <div class="card total">
+      <h2>Total Gastado: <span id="totalGastado">$0</span></h2>
+    </div>
+
+    <!-- Tabla de gastos -->
+    <div class="card">
+      <h2>Todos los Gastos</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Monto</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody id="tablaGastos">
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

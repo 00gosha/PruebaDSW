@@ -18,11 +18,17 @@ const getGastoById = (req, res) => {
 //Creacion de un nuevo gasto
 const createGasto = (req, res) => {
     const {descripcion, monto, categoria} = req.body;
+    //Validacion de error en caso de que el usuario no ingrese todos los campos.
     if (!descripcion || !monto || !categoria) {
         return res.status(400).json({mensaje: 'Todos los campos son obligatorios'});
     }
+    //Validacion de error en caso de que el monto no sea un numero o sea un numero menor a 0.
     if (isNaN(monto) || monto <= 0) {
         return res.status(400).json({mensaje: 'El monto debe ser un numero mayor a 0'});
+    }
+    //En caso de que el usuario no seleccione una categoria.
+    if (categoria === ""){
+        return res.status(400).json({mensaje: 'Debe seleccionar una categoria'});
     }
     const nuevoGasto = {
         id: gastos.length + 1,
@@ -44,4 +50,29 @@ const borrarGasto = (req, res) => {
     res.status(200).json({mensaje: 'Gasto eliminado', gasto: eliminado[0]});
 };
 
-module.exports = {getGastos, getGastoById, createGasto, borrarGasto};
+//Actualizar un gasto existente por ID
+const actualizarGasto = (req, res) => {
+    const id = parseInt(req.params.id);
+    const {descripcion, monto, categoria} = req.body;
+
+    const gasto = gastos.find(g => g.id === id);
+    if (!gasto) {
+        return res.status(404).json({mensaje: 'El gasto no existe.'})
+    }
+    if (!descripcion || !monto || !categoria) {
+        return res.status(400).json({mensaje: 'Todos los campos son obligatorios'});
+    }
+    if (isNaN(monto) || monto <= 0) {
+        return res.status(400).json({mensaje: 'El monto debe ser un numero mayor a 0'});
+    }
+    gasto.descripcion = descripcion;
+    gasto.monto = parseFloat(monto);
+    gasto.categoria = categoria;
+
+    res.status(200).json({
+        mensaje: 'Gasto actualizado',
+        gasto
+    });
+};
+
+module.exports = {getGastos, getGastoById, createGasto, borrarGasto, actualizarGasto};
